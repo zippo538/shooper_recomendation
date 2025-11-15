@@ -1,0 +1,77 @@
+[
+  {
+    "id": "qa_01",
+    "question": "Apa arti status 'Barang sedang diproses di gudang'?",
+    "answer": "Status tersebut berarti barang telah diterima oleh pihak gudang, sedang dilakukan pengecekan, pengemasan, dan persiapan sebelum dikirim ke jasa ekspedisi."
+  },
+  {
+    "id": "qa_02",
+    "question": "Berapa estimasi waktu pengiriman untuk layanan reguler dalam negeri?",
+    "answer": "Layanan reguler biasanya memakan waktu 2–5 hari kerja tergantung jarak, kondisi cuaca, dan kepadatan pengiriman."
+  },
+  {
+    "id": "qa_03",
+    "question": "Apa fungsi nomor resi pada pengiriman barang?",
+    "answer": "Nomor resi digunakan untuk melacak posisi barang secara real-time melalui sistem tracking dari jasa ekspedisi."
+  },
+  {
+    "id": "qa_04",
+    "question": "Apa yang harus dilakukan jika barang rusak saat diterima?",
+    "answer": "Penerima harus segera menghubungi ekspedisi dalam waktu maksimal 1×24 jam dengan menyertakan foto paket, barang, dan resi sebagai bukti klaim."
+  },
+  {
+    "id": "qa_05",
+    "question": "Bagaimana standar pengemasan barang elektronik?",
+    "answer": "Elektronik harus dibungkus bubble wrap tebal, dimasukkan ke kotak yang kuat, menggunakan pelindung sudut, dan diberi label 'Fragile'."
+  },
+  {
+    "id": "qa_06",
+    "question": "Apa faktor yang menentukan biaya pengiriman?",
+    "answer": "Biaya ditentukan oleh berat aktual atau volumetrik, jarak tujuan, jenis layanan, dan tambahan seperti asuransi."
+  },
+  {
+    "id": "qa_07",
+    "question": "Kapan pengirim perlu menggunakan asuransi?",
+    "answer": "Asuransi wajib untuk barang bernilai tinggi seperti elektronik, gadget, perhiasan, dan barang mudah rusak."
+  },
+  {
+    "id": "qa_08",
+    "question": "Barang apa saja yang tidak boleh dikirim melalui ekspedisi umum?",
+    "answer": "Bahan mudah meledak, cairan mudah terbakar, narkotika, barang ilegal, hewan hidup, dan senjata tanpa izin."
+  },
+  {
+    "id": "qa_09",
+    "question": "Mengapa nomor resi tidak ditemukan saat dicek?",
+    "answer": "Biasanya karena data belum diinput oleh pihak ekspedisi, salah penulisan nomor resi, atau sistem sedang gangguan."
+  },
+  {
+    "id": "qa_10",
+    "question": "Berapa lama pengiriman antar pulau menggunakan layanan kargo?",
+    "answer": "Pengiriman antar pulau memakan waktu 3–14 hari tergantung rute kapal, cuaca, dan kepadatan permintaan."
+  },
+  {
+    "id": "qa_11",
+    "question": "Apa saja syarat pengiriman menggunakan COD?",
+    "answer": "Pengirim harus menggunakan ekspedisi yang mendukung COD, menyediakan detail harga jelas, serta memastikan barang aman dan sesuai deskripsi."
+  },
+  {
+    "id": "qa_12",
+    "question": "Dokumen apa yang diperlukan untuk pengiriman luar negeri?",
+    "answer": "Invoice, detail barang, nilai barang, identitas pengirim, nomor telepon penerima, dan kadang customs declaration seperti CN22 atau CN23."
+  },
+  {
+    "id": "qa_13",
+    "question": "Bagaimana prosedur retur jika barang salah kirim?",
+    "answer": "Pembeli menghubungi penjual, melampirkan bukti salah kirim, kemudian pengirim menyiapkan label retur dari ekspedisi untuk pengiriman balik."
+  },
+  {
+    "id": "qa_14",
+    "question": "Apa perbedaan layanan drop-off dan pick-up?",
+    "answer": "Drop-off berarti pengirim datang ke counter ekspedisi, sedangkan pick-up berarti kurir menjemput barang dari alamat pengirim."
+  },
+  {
+    "id": "qa_15",
+    "question": "Bisakah pengiriman dibatalkan setelah barang dikirim ke ekspedisi?",
+    "answer": "Pengiriman dapat dibatalkan selama barang belum ter-scan 'Departed' atau 'Dalam Perjalanan'. Jika sudah, pembatalan biasanya tidak bisa dilakukan."
+  }
+]
