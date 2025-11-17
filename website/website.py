@@ -293,6 +293,80 @@ def response_handler(query):
 
 
 if __name__ == "__main__":
+    @st.cache_resource
+    def get_chat_message_store():
+        return InMemoryChatMessageStore()
+
+    @st.cache_resource
+    def get_document_store():
+        return MongoDBAtlasDocumentStore(
+            database_name="depato_store",
+            collection_name="products",
+            vector_search_index="vector_index",
+            full_text_search_index="search_index",
+        )
+
+    @st.cache_resource
+    def get_paraphraser(_chat_message_store):
+        return ParaphraserPipeline(_chat_message_store)
+
+    @st.cache_resource
+    def get_chat_history(_chat_message_store):
+        return ChatHistoryPipeline(_chat_message_store)
+
+    @st.cache_resource
+    def get_rag_pipeline(_chat_message_store, _document_store):
+        return RetrieveAndGenerateAnswerPipeline(_chat_message_store, _document_store)
+
+    @st.cache_resource
+    def get_metadata_filter_pipeline():
+        return MetaDataFilterPipeline(GetMaterials(), GetCategories(), METADATA_FILTER_TEMPLATE)
+
+    @st.cache_resource
+    def get_agent(_tool):
+        agent = Agent(
+            chat_generator=OpenAIChatGenerator(
+                model="gpt-4.1-2025-04-14",
+                api_key=Secret.from_token(os.environ["OPENAI_API_KEY"])
+            ),
+            tools=[_tool],
+            system_prompt="...",
+            exit_conditions=["text"],
+            max_agent_steps=20,
+        )
+        agent.warm_up()
+        return agent
+    
+
+    chat_store = get_chat_message_store()
+    document_store = get_document_store()
+    paraphraser = get_paraphraser(chat_store)
+    chat_history = get_chat_history(chat_store)
+    rag_pipeline = get_rag_pipeline(chat_store, document_store)
+    metadata_filter = get_metadata_filter_pipeline()
+    
+    tool = Tool(
+        name="retrieve_and_generate",
+        description="This tool paraphrases text into clear and simple sentences.",
+        function=partial(retrieve_and_generate,
+                         pharaphraser=paraphraser,
+                         metadata_filter=metadata_filter,
+                         rag_pipeline=rag_pipeline),
+        parameters= {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "The user query to retrieve products and generate an answer."
+                    }
+                },
+                "required": ["query"]
+            }
+    )
+    
+    agent = get_agent(tool)
+
+    # Initialize messages list
 
     if 'chat_message_store' not in st.session_state:
         st.session_state.chat_message_store = InMemoryChatMessageStore()
@@ -324,26 +398,7 @@ if __name__ == "__main__":
         )
 
     if 'retrieve_and_generate_tool' not in st.session_state:
-        st.session_state.retrieve_and_generate_tool = Tool(
-            name="retrieve_and_generate_recommendation",
-            description="Use this tool to create metadata filter, retrieve products based on user query, and generate an answer.",
-            function=partial(
-                retrieve_and_generate,
-                pharaphraser=st.session_state.paraphraser_pipeline,
-                metadata_filter=st.session_state.metadata_filter_pipeline,
-                rag_pipeline=st.session_state.retrieve_and_generate_pipeline
-            ),
-            parameters= {
-                "type": "object",
-                "properties": {
-                    "query": {
-                        "type": "string",
-                        "description": "The user query to retrieve products and generate an answer."
-                    }
-                },
-                "required": ["query"]
-            }
-        )
+        st.session_state.retrieve_and_generate_tool = agent
 
     if 'chat_message_writer' in st.session_state:
         st.session_state.chat_message_writer = ChatMessageWriter(st.session_state.chat_message_store)
